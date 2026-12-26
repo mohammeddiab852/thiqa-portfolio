@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ثقة للبرمجيات | Thiqa Software</title>
+  <meta name="description" content="ثقة للبرمجيات - نبني أنظمة وبرامج أعمال احترافية تساعدك تدير شغلك بسهولة وثقة." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f9fc;
+      --bg2:#eef3f9;
+      --surface:#ffffff;
+      --surface2:#f8fafc;
+      --ink:#142033;
+      --muted:#5a6a7d;
+      --brand:#1d63d8;
+      --brand2:#0f4fb8;
+      --brand-soft:#e8f1ff;
+      --accent:#10b981;
+      --accent-soft:#eafaf3;
+      --gold:#f59e0b;
+      --gold-soft:#fff8e6;
+      --line:#dbe5f0;
+      --shadow:0 10px 30px rgba(20,32,51,.07);
+      --shadow-lg:0 20px 50px rgba(20,32,51,.10);
+      --radius:18px;
+      --hero-glow1:rgba(29,99,216,.12);
+      --hero-glow2:rgba(16,185,129,.10);
+      --nav-bg:rgba(247,249,252,.82);
+    }
+    html[data-theme="dark"]{
+      --bg:#0c1420;
+      --bg2:#111c2b;
+      --surface:#152235;
+      --surface2:#18283d;
+      --ink:#eef4fb;
+      --muted:#a9b8ca;
+      --brand:#4d93ff;
+      --brand2:#7db2ff;
+      --brand-soft:#1a2f4a;
+      --accent:#34d399;
+      --accent-soft:#16352d;
+      --gold:#fbbf24;
+      --gold-soft:#3a2f12;
+      --line:#25364d;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+      --shadow-lg:0 20px 50px rgba(0,0,0,.35);
+      --hero-glow1:rgba(77,147,255,.16);
+      --hero-glow2:rgba(52,211,153,.10);
+      --nav-bg:rgba(12,20,32,.82);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Cairo", Tahoma, "Segoe UI", Arial, sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+      line-height:1.8;
+      transition:background .25s ease, color .25s ease;
+    }
+    a{color:var(--brand); text-decoration:none}
+    .container{width:min(1160px, calc(100% - 40px)); margin-inline:auto;}
+
+    /* NAV */
+    .top{
+      position:sticky; top:0; z-index:50;
+      background:var(--nav-bg);
+      backdrop-filter:saturate(120%) blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .top .row{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0;}
+    .brand{display:flex; align-items:center; gap:12px; flex:0 0 auto;}
+    .logo{
+      width:46px; height:46px; border-radius:14px; display:grid; place-items:center;
+      background:linear-gradient(135deg, #1d63d8 0%, #3b8bff 100%);
+      color:#fff; font-weight:900; font-size:1.3rem;
+      box-shadow:0 8px 20px rgba(29,99,216,.28);
+      position:relative;
+    }
+    .logo::after{
+      content:""; position:absolute; inset:3px; border-radius:11px; border:1px solid rgba(255,255,255,.25);
+    }
+    .brand-name{line-height:1.2;}
+    .brand-name b{display:block; font-size:1.2rem; font-weight:900; color:var(--ink);}
+    .brand-name span{display:block; font-size:.74rem; color:var(--muted); font-weight:700; letter-spacing:.2px;}
+    .nav{display:flex; align-items:center; gap:18px; flex-wrap:wrap; flex:1; justify-content:space-evenly; padding-inline: 28px;}
+    .nav a{color:var(--muted); font-weight:700; font-size:.92rem; padding:6px 4px;}
+    .nav a:hover{color:var(--brand);}
+    .controls{display:flex; align-items:center; gap:8px; flex:0 0 auto;}
+    .toggle{
+      border:1px solid var(--line); background:var(--surface); color:var(--ink);
+      padding:9px 14px; border-radius:12px; font-family:inherit; font-weight:800; font-size:.82rem;
+      cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+      transition:.2s ease; min-width:44px; justify-content:center;
+    }
+    .toggle:hover{border-color:#9fb7dd; transform:translateY(-1px);}
+    .toggle .ico{font-size:1rem; line-height:1;}
+
+    /* HERO */
+    .hero{
+      padding:72px 0 30px;
+      background:
+        radial-gradient(900px 420px at 85% -5%, var(--hero-glow1) 0%, transparent 70%),
+        radial-gradient(700px 360px at 10% 20%, var(--hero-glow2) 0%, transparent 70%);
+      overflow:hidden;
+    }
+    .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:30px; align-items:center;}
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:8px;
+      background:var(--brand-soft); color:var(--brand2); border:1px solid rgba(29,99,216,.15);
+      padding:8px 16px; border-radius:999px; font-weight:800; font-size:.88rem;
+    }
+    html[data-theme="dark"] .eyebrow{border-color:rgba(77,147,255,.2);}
+    h1{
+      margin:20px 0 16px; font-size:clamp(2rem, 4.8vw, 3.5rem); line-height:1.3;
+      font-weight:900; letter-spacing:-.3px;
+    }
+    .grad{color:var(--brand);}
+    .lead{font-size:1.12rem; color:var(--muted); max-width:720px; margin:0 0 24px;}
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:10px;}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:14px 24px; border-radius:14px;
+      font-weight:800; font-size:.98rem; border:1px solid transparent; cursor:pointer;
+      font-family:inherit; transition:.2s ease; text-decoration:none;
+    }
+    .btn-primary{background:var(--brand); color:#fff; box-shadow:0 10px 24px rgba(29,99,216,.24);}
+    .btn-primary:hover{transform:translateY(-2px); background:var(--brand2);}
+    .btn-outline{background:var(--surface); color:var(--ink); border-color:var(--line);}
+    .btn-outline:hover{border-color:#9fb7dd; transform:translateY(-2px);}
+    .trust-row{display:flex; flex-wrap:wrap; gap:18px 26px; margin-top:28px; color:var(--muted); font-weight:700; font-size:.9rem;}
+    .trust-row span{display:inline-flex; align-items:center; gap:8px;}
+    .dot{width:8px; height:8px; border-radius:50%; background:var(--accent); display:inline-block; flex:0 0 8px;}
+
+    .hero-panel{
+      background:var(--surface); border:1px solid var(--line); border-radius:26px; padding:28px;
+      box-shadow:var(--shadow-lg);
+    }
+    .panel-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:18px;}
+    .panel-head h3{margin:0; font-size:1.05rem; font-weight:900;}
+    .live-badge{
+      display:inline-flex; align-items:center; gap:8px; font-size:.76rem; font-weight:800;
+      color:#0a8a5a; background:var(--accent-soft); padding:6px 10px; border-radius:999px;
+    }
+    html[data-theme="dark"] .live-badge{color:#6ee7b7;}
+    .pulse{width:8px; height:8px; border-radius:50%; background:#10b981; box-shadow:0 0 0 5px rgba(16,185,129,.14);}
+    .metric-list{display:grid; gap:12px;}
+    .metric{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:14px 16px; background:var(--surface2); border:1px solid var(--line); border-radius:14px;
+    }
+    .metric .label{color:var(--muted); font-weight:700; font-size:.9rem;}
+    .metric .value{font-weight:900; color:var(--ink); font-size:1rem;}
+    .metric .value.good{color:#0a8a5a;}
+    html[data-theme="dark"] .metric .value.good{color:#6ee7b7;}
+    .stars{color:#f59e0b; letter-spacing:2px; font-size:1rem;}
+
+    /* SECTIONS */
+    section{padding:42px 0;}
+    .section-head{margin-bottom:26px; max-width:760px;}
+    .kicker{
+      color:var(--brand); font-weight:900; font-size:.86rem; margin-bottom:8px;
+      display:inline-flex; align-items:center; gap:10px;
+    }
+    .kicker::before{content:""; width:22px; height:3px; border-radius:3px; background:var(--brand); display:inline-block;}
+    h2{margin:0; font-size:clamp(1.6rem, 3.2vw, 2.35rem); line-height:1.35; font-weight:900;}
+    .section-head p{margin:12px 0 0; color:var(--muted); font-size:1.02rem;}
+
+    .grid{display:grid; gap:20px;}
+    .g-3{grid-template-columns:repeat(3,1fr);}
+    .g-2{grid-template-columns:repeat(2,1fr);}
+    .g-4{grid-template-columns:repeat(4,1fr);}
+
+    .card{
+      background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+      padding:24px; box-shadow:var(--shadow); transition:.2s ease;
+    }
+    .card:hover{transform:translateY(-4px); box-shadow:var(--shadow-lg);}
+    .icon{
+      width:52px; height:52px; border-radius:16px; display:grid; place-items:center; font-size:1.45rem;
+      background:var(--brand-soft); margin-bottom:14px; border:1px solid rgba(29,99,216,.10);
+    }
+    .icon.green{background:var(--accent-soft); border-color:rgba(16,185,129,.12);}
+    .icon.amber{background:var(--gold-soft); border-color:rgba(245,158,11,.15);}
+    .card h3{margin:0 0 8px; font-size:1.1rem; font-weight:800;}
+    .card p{margin:0; color:var(--muted); font-size:.95rem; line-height:1.9;}
+
+    /* PROJECTS */
+    .project{
+      background:var(--surface); border:1px solid var(--line); border-radius:22px; overflow:hidden;
+      box-shadow:var(--shadow); transition:.2s ease; display:flex; flex-direction:column;
+    }
+    .project:hover{transform:translateY(-4px); box-shadow:var(--shadow-lg);}
+    .project-visual{
+      padding:28px; min-height:170px; display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
+      position:relative; overflow:hidden;
+    }
+    .project-visual .p-icon{
+      width:68px; height:68px; border-radius:20px; display:grid; place-items:center; font-size:2rem;
+      background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.25);
+      backdrop-filter:blur(4px);
+    }
+    .project-visual .p-badge{
+      align-self:flex-start; padding:7px 12px; border-radius:999px; font-size:.75rem; font-weight:800;
+      background:rgba(255,255,255,.22); color:#fff; border:1px solid rgba(255,255,255,.25);
+      backdrop-filter:blur(4px);
+    }
+    .pv-sahla{background:linear-gradient(135deg, #0f766e 0%, #14a39a 100%);}
+    .pv-selzy{background:linear-gradient(135deg, #1d63d8 0%, #5b8ef0 100%);}
+    .pv-theqa{background:linear-gradient(135deg, #6d4de3 0%, #9a7cf5 100%);}
+    .project-body{padding:24px; display:flex; flex-direction:column; gap:10px; flex:1;}
+    .project-body h3{margin:0; font-size:1.25rem; font-weight:900;}
+    .project-body .sub{color:var(--brand); font-weight:800; font-size:.84rem; margin-top:-4px;}
+    .project-body p{margin:0; color:var(--muted); font-size:.94rem; line-height:1.9;}
+    .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:8px;}
+    .tag{
+      font-size:.74rem; font-weight:800; padding:6px 10px; border-radius:999px;
+      background:var(--bg2); color:var(--muted); border:1px solid var(--line);
+    }
+
+    /* STATS */
+    .stats-band{
+      background:var(--surface); border:1px solid var(--line); border-radius:24px;
+      padding:10px; box-shadow:var(--shadow); display:grid; grid-template-columns:repeat(4,1fr); gap:10px;
+    }
+    .stat{padding:24px 16px; text-align:center; border-radius:16px;}
+    .stat:hover{background:var(--bg2);}
+    .stat .num{font-size:2rem; font-weight:900; color:var(--brand); line-height:1.1;}
+    .stat .lbl{margin-top:8px; color:var(--muted); font-weight:700; font-size:.9rem; line-height:1.7;}
+
+    /* TESTIMONIALS */
+    .testimonial{
+      background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:24px;
+      box-shadow:var(--shadow); display:flex; flex-direction:column; gap:14px;
+    }
+    .t-top{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+    .t-stars{color:#f59e0b; font-size:1rem; letter-spacing:2px;}
+    .t-quote{
+      color:var(--muted); font-size:.96rem; line-height:1.95; margin:0; flex:1;
+      position:relative;
+    }
+    .t-person{display:flex; align-items:center; gap:12px; margin-top:auto;}
+    .avatar{
+      width:44px; height:44px; border-radius:14px; display:grid; place-items:center;
+      font-weight:900; color:#fff; font-size:1rem; flex:0 0 44px;
+    }
+    .av1{background:linear-gradient(135deg,#1d63d8,#5b9dff);}
+    .av2{background:linear-gradient(135deg,#0f766e,#2dd4bf);}
+    .av3{background:linear-gradient(135deg,#d97706,#fbbf24);}
+    .av4{background:linear-gradient(135deg,#7c3aed,#a78bfa);}
+    .t-person b{display:block; font-size:.92rem; font-weight:800;}
+    .t-person span{display:block; font-size:.78rem; color:var(--muted); font-weight:700;}
+
+    /* WHY US */
+    .why-wrap{
+      display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:stretch;
+    }
+    .why-card{
+      background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:28px; box-shadow:var(--shadow);
+    }
+    .why-list{list-style:none; padding:0; margin:16px 0 0; display:grid; gap:14px;}
+    .why-list li{display:flex; gap:12px; align-items:flex-start;}
+    .check{
+      width:26px; height:26px; border-radius:8px; background:var(--accent-soft); color:#0a8a5a;
+      display:grid; place-items:center; font-weight:900; font-size:.82rem; flex:0 0 26px; margin-top:3px;
+    }
+    html[data-theme="dark"] .check{color:#6ee7b7;}
+    .why-list b{display:block; font-size:.96rem; margin-bottom:2px;}
+    .why-list span{color:var(--muted); font-size:.88rem; line-height:1.8;}
+
+    .contact-card{
+      background:linear-gradient(135deg, #1d63d8 0%, #1248a8 100%);
+      color:#fff; border-radius:22px; padding:32px; box-shadow:0 20px 45px rgba(29,99,216,.25);
+      display:flex; flex-direction:column; justify-content:center;
+    }
+    html[data-theme="dark"] .contact-card{background:linear-gradient(135deg, #1a4fa8 0%, #163d7a 100%);}
+    .contact-card h3{margin:0 0 10px; font-size:1.6rem; font-weight:900;}
+    .contact-card p{margin:0 0 20px; color:#dceaff; line-height:1.9;}
+    .contact-items{display:grid; gap:12px;}
+    .c-item{
+      display:flex; align-items:center; gap:12px; background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.18); padding:14px 16px; border-radius:14px;
+      color:#fff; font-weight:700;
+    }
+    .c-item .c-ico{
+      width:38px; height:38px; border-radius:12px; background:rgba(255,255,255,.16);
+      display:grid; place-items:center; font-size:1.1rem; flex:0 0 38px;
+    }
+    .c-item small{display:block; color:#cfe0ff; font-weight:600; font-size:.76rem;}
+    .contact-card .hint{margin-top:16px; font-size:.8rem; color:#bfd5ff;}
+
+    /* FOOTER */
+    footer{padding:28px 0 44px;}
+    .foot{
+      border-top:1px solid var(--line); padding-top:24px; display:flex; justify-content:space-between;
+      gap:16px; flex-wrap:wrap; align-items:center; color:var(--muted); font-size:.9rem;
+    }
+    .foot b{color:var(--ink);}
+
+    /* RESPONSIVE */
+    img,svg{max-width:100%;}
+    body{overflow-x:hidden;}
+    @media (max-width: 1020px){
+      .hero-grid{grid-template-columns:1fr;}
+      .g-3{grid-template-columns:repeat(2,1fr);}
+      .g-4{grid-template-columns:repeat(2,1fr);}
+      .stats-band{grid-template-columns:repeat(2,1fr);}
+      .why-wrap{grid-template-columns:1fr;}
+    }
+    @media (max-width: 700px){
+      .container{width:min(1160px, calc(100% - 28px));}
+      .nav-links{display:none !important;}
+      .g-3,.g-2,.g-4{grid-template-columns:1fr;}
+      .stats-band{grid-template-columns:repeat(2,1fr);}
+      .hero{padding:36px 0 18px;}
+      .hero-grid{gap:20px;}
+      h1{font-size:clamp(1.8rem, 8vw, 2.6rem); line-height:1.35;}
+      .lead{font-size:1rem;}
+      .hero-actions{flex-direction:column; align-items:stretch;}
+      .btn{width:100%; justify-content:center;}
+      .top .row{flex-wrap:nowrap; gap:10px;}
+      .brand-name b{font-size:1.05rem;}
+      .brand-name span{display:none;}
+      .controls{margin-inline-start:auto; gap:6px;}
+      .toggle{padding:9px 10px; font-size:.78rem;}
+      .hero-panel{padding:20px;}
+      .metric{padding:12px 12px;}
+      .section-head{margin-bottom:20px;}
+      section{padding:32px 0;}
+      .project-visual{min-height:140px; padding:22px;}
+      .project-body{padding:20px;}
+      .card{padding:20px;}
+      .testimonial{padding:20px;}
+      .why-card{padding:22px;}
+      .contact-card{padding:22px;}
+      .contact-card h3{font-size:1.35rem;}
+      .c-item{padding:12px;}
+      .foot{flex-direction:column; align-items:flex-start;}
+      .stat{padding:18px 10px;}
+      .stat .num{font-size:1.7rem;}
+    }
+    @media (max-width: 420px){
+      .container{width:min(1160px, calc(100% - 22px));}
+      .stats-band{grid-template-columns:1fr 1fr; gap:8px; padding:8px;}
+      .stat{padding:14px 8px;}
+      .stat .num{font-size:1.45rem;}
+      .stat .lbl{font-size:.8rem;}
+      .logo{width:40px; height:40px; font-size:1.1rem;}
+      .brand-name b{font-size:.98rem;}
+      .toggle span.ico{font-size:.95rem;}
+      #langLabel{display:inline;}
+      .chip,.eyebrow{font-size:.8rem;}
+      .trust-row{flex-direction:column; align-items:flex-start; gap:10px;}
+      .t-person{align-items:flex-start;}
+      .c-item{align-items:flex-start;}
+      .c-item a{word-break:break-word;}
+    }
+    @media print{
+      .top{position:static; backdrop-filter:none;}
+      .card:hover,.project:hover{transform:none; box-shadow:none;}
+      body{background:#fff;}
+      .toggle{display:none;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="top">
+    <div class="container row">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">ث</div>
+        <div class="brand-name">
+          <b class="i18n" data-ar="ثقة للبرمجيات" data-en="Thiqa Software">ثقة للبرمجيات</b>
+          <span class="i18n" data-ar="حلول برمجية تبني الثقة" data-en="Software solutions you can trust">حلول برمجية تبني الثقة</span>
+        </div>
+      </div>
+
+      <nav class="nav nav-links" aria-label="navigation">
+        <a href="#services" class="i18n" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
+        <a href="#projects" class="i18n" data-ar="أعمالنا" data-en="Our Work">أعمالنا</a>
+        <a href="#testimonials" class="i18n" data-ar="آراء العملاء" data-en="Testimonials">آراء العملاء</a>
+        <a href="#contact" class="i18n" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+      </nav>
+
+      <div class="controls">
+        <button class="toggle" id="langBtn" type="button" aria-label="Switch language" title="English / عربي">
+          <span class="ico">🌐</span><span id="langLabel">EN</span>
+        </button>
+        <button class="toggle" id="themeBtn" type="button" aria-label="Toggle theme" title="Dark / Light">
+          <span class="ico" id="themeIcon">🌙</span><span id="themeLabel" class="i18n" data-ar="داكن" data-en="Dark">داكن</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow i18n" data-ar="🚀 برمجيات عملية لأعمال حقيقية" data-en="🚀 Practical software for real businesses">🚀 برمجيات عملية لأعمال حقيقية</span>
+          <h1 class="i18n-html"
+              data-ar-html='نبني أنظمة <span class="grad">تشتغل بجد</span><br>وتخلي شغلك أسهل.'
+              data-en-html='We build systems that <span class="grad">work hard</span><br>and make your business easier.'>
+            نبني أنظمة <span class="grad">تشتغل بجد</span><br>وتخلي شغلك أسهل.
+          </h1>
+          <p class="lead i18n"
+             data-ar="في ثقة للبرمجيات نصمم ونطور أنظمة إدارة ومبيعات مخصصة تساعدك تنظم شغلك، تتابع أرقامك، وتاخد قراراتك بثقة — بواجهة سهلة وتجربة استخدام مريحة."
+             data-en="At Thiqa Software, we design and build custom management and sales systems that help you organize operations, track your numbers, and make confident decisions — with a simple interface and smooth user experience.">
+            في ثقة للبرمجيات نصمم ونطور أنظمة إدارة ومبيعات مخصصة تساعدك تنظم شغلك، تتابع أرقامك، وتاخد قراراتك بثقة — بواجهة سهلة وتجربة استخدام مريحة.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact" class="i18n" data-ar="ابدأ مشروعك معنا" data-en="Start your project">
+              <span class="i18n" data-ar="ابدأ مشروعك معنا" data-en="Start your project">ابدأ مشروعك معنا</span>
+            </a>
+            <a class="btn btn-outline" href="#projects">
+              <span class="i18n" data-ar="شوف أعمالنا" data-en="See our work">شوف أعمالنا</span>
+            </a>
+          </div>
+          <div class="trust-row">
+            <span><span class="dot"></span><span class="i18n" data-ar="حلول مخصصة لنشاطك" data-en="Tailored to your business">حلول مخصصة لنشاطك</span></span>
+            <span><span class="dot"></span><span class="i18n" data-ar="دعم ومتابعة مستمرة" data-en="Ongoing support">دعم ومتابعة مستمرة</span></span>
+            <span><span class="dot"></span><span class="i18n" data-ar="تصميم بسيط وتجربة سهلة" data-en="Simple & easy UX">تصميم بسيط وتجربة سهلة</span></span>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Highlights">
+          <div class="panel-head">
+            <h3 class="i18n" data-ar="لماذا يختارنا العملاء؟" data-en="Why clients choose us?">لماذا يختارنا العملاء؟</h3>
+            <span class="live-badge"><span class="pulse"></span><span class="i18n" data-ar="جودة نثق بها" data-en="Quality we trust">جودة نثق بها</span></span>
+          </div>
+          <div class="metric-list">
+            <div class="metric">
+              <span class="label i18n" data-ar="رضا العملاء" data-en="Client satisfaction">رضا العملاء</span>
+              <span class="value good">98%</span>
+            </div>
+            <div class="metric">
+              <span class="label i18n" data-ar="أنظمة جاهزة ومخصصة" data-en="Ready & custom systems">أنظمة جاهزة ومخصصة</span>
+              <span class="value i18n" data-ar="+3 منتجات" data-en="+3 Products">+3 منتجات</span>
+            </div>
+            <div class="metric">
+              <span class="label i18n" data-ar="دعم فني سريع" data-en="Fast support">دعم فني سريع</span>
+              <span class="value i18n" data-ar="متابعة مستمرة" data-en="Always available">متابعة مستمرة</span>
+            </div>
+            <div class="metric">
+              <span class="label i18n" data-ar="تقييم العملاء" data-en="Client rating">تقييم العملاء</span>
+              <span class="value"><span class="stars">★★★★★</span> <span style="font-size:.85rem;color:var(--muted)">4.9/5</span></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker i18n" data-ar="خدماتنا" data-en="Our Services">خدماتنا</div>
+          <h2 class="i18n" data-ar="إيه اللي نقدر نعمله لبيزنس بتاعك؟" data-en="What can we build for your business?">إيه اللي نقدر نعمله لبيزنس بتاعك؟</h2>
+          <p class="i18n" data-ar="مش بنسلمك برنامج وخلاص — بنفهم شغلك الأول وبنبني حل يناسبه، سهل الاستخدام ويكبر معاك." data-en="We don't just deliver software — we understand your workflow first, then build a solution that fits, is easy to use, and grows with you.">مش بنسلمك برنامج وخلاص — بنفهم شغلك الأول وبنبني حل يناسبه، سهل الاستخدام ويكبر معاك.</p>
+        </div>
+
+        <div class="grid g-3">
+          <article class="card">
+            <div class="icon">🖥️</div>
+            <h3 class="i18n" data-ar="أنظمة إدارة مخصصة" data-en="Custom Management Systems">أنظمة إدارة مخصصة</h3>
+            <p class="i18n" data-ar="نصمم نظام يناسب طريقة شغلك: عملاء، فواتير، مخزون، تقارير، صلاحيات — كل حاجة في مكان واحد." data-en="We design a system that fits how you work: customers, invoices, inventory, reports, permissions — all in one place.">نصمم نظام يناسب طريقة شغلك: عملاء، فواتير، مخزون، تقارير، صلاحيات — كل حاجة في مكان واحد.</p>
+          </article>
+          <article class="card">
+            <div class="icon green">📱</div>
+            <h3 class="i18n" data-ar="حلول ويب وموبايل" data-en="Web & Mobile Solutions">حلول ويب وموبايل</h3>
+            <p class="i18n" data-ar="نخلي نظامك متاح على الكمبيوتر والموبايل عشان تتابع شغلك من أي مكان وبسهولة." data-en="We make your system accessible on desktop and mobile so you can follow your business anywhere, easily.">نخلي نظامك متاح على الكمبيوتر والموبايل عشان تتابع شغلك من أي مكان وبسهولة.</p>
+          </article>
+          <article class="card">
+            <div class="icon amber">⚡</div>
+            <h3 class="i18n" data-ar="تطوير وتخصيص مستمر" data-en="Continuous Development">تطوير وتخصيص مستمر</h3>
+            <p class="i18n" data-ar="بعد التسليم بنكمل معاك: تعديلات، مميزات جديدة، ودعم فني يخليك مطمن إن النظام دايما شغال لصالحك." data-en="After delivery we stay with you: tweaks, new features, and technical support so your system always works for you.">بعد التسليم بنكمل معاك: تعديلات، مميزات جديدة، ودعم فني يخليك مطمن إن النظام دايما شغال لصالحك.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PROJECTS -->
+    <section id="projects" style="background:var(--bg2); border-block:1px solid var(--line);">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker i18n" data-ar="أعمالنا" data-en="Our Work">أعمالنا</div>
+          <h2 class="i18n" data-ar="أنظمة بنيناها واشتغلت على أرض الواقع" data-en="Systems we built that work in the real world">أنظمة بنيناها واشتغلت على أرض الواقع</h2>
+          <p class="i18n" data-ar="نماذج من الأنظمة اللي نفذناها — كل نظام معمول عشان يحل مشكلة حقيقية ويخلي الشغل أسهل وأوضح." data-en="A selection of systems we've delivered — each one built to solve a real problem and make work simpler and clearer.">نماذج من الأنظمة اللي نفذناها — كل نظام معمول عشان يحل مشكلة حقيقية ويخلي الشغل أسهل وأوضح.</p>
+        </div>
+
+        <div class="grid g-3">
+          <!-- Sahla -->
+          <article class="project">
+            <div class="project-visual pv-sahla">
+              <div class="p-icon">💳</div>
+              <span class="p-badge i18n" data-ar="كمبيوتر + أندرويد" data-en="Desktop + Android">كمبيوتر + أندرويد</span>
+            </div>
+            <div class="project-body">
+              <h3 class="i18n" data-ar="سهلها" data-en="Sahla">سهلها</h3>
+              <div class="sub i18n" data-ar="نظام إدارة الأقساط والتحصيل" data-en="Installment & Collection Management">نظام إدارة الأقساط والتحصيل</div>
+              <p class="i18n" data-ar="نظام متكامل لإدارة عملاء التقسيط والعقود والأقساط. يسجل الدفعات، يطلع إيصال POS حراري، يحسب الخزنة والأرباح، ويعرض تقارير شهرية واضحة — مع تطبيق أندرويد للمتابعة على الواي فاي." data-en="A complete system for managing installment customers, contracts, and payments. Records payments, prints POS thermal receipts, tracks treasury and profit, and shows clear monthly reports — with an Android app for Wi-Fi access.">نظام متكامل لإدارة عملاء التقسيط والعقود والأقساط. يسجل الدفعات، يطلع إيصال POS حراري، يحسب الخزنة والأرباح، ويعرض تقارير شهرية واضحة — مع تطبيق أندرويد للمتابعة على الواي فاي.</p>
+              <div class="tags">
+                <span class="tag i18n" data-ar="أقساط" data-en="Installments">أقساط</span>
+                <span class="tag i18n" data-ar="إيصال حراري" data-en="Thermal Receipt">إيصال حراري</span>
+                <span class="tag i18n" data-ar="خزنة" data-en="Treasury">خزنة</span>
+                <span class="tag i18n" data-ar="تقارير" data-en="Reports">تقارير</span>
+                <span class="tag">APK</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Selzy -->
+          <article class="project">
+            <div class="project-visual pv-selzy">
+              <div class="p-icon">🛒</div>
+              <span class="p-badge i18n" data-ar="نظام مبيعات" data-en="Sales System">نظام مبيعات</span>
+            </div>
+            <div class="project-body">
+              <h3 class="i18n" data-ar="سيلزي" data-en="Selzy">سيلزي</h3>
+              <div class="sub i18n" data-ar="نظام مبيعات وإدارة عمليات" data-en="Sales & Operations Management">نظام مبيعات وإدارة عمليات</div>
+              <p class="i18n" data-ar="منظومة ذكية لإدارة المبيعات والعمليات اليومية. تساعدك تتابع الطلبات، تنظم الفواتير، تراقب الحركة، وتطلع بتقارير تساعدك تفهم شغلك وتكبره." data-en="A smart system for managing sales and daily operations. Helps you track orders, organize invoices, monitor activity, and get reports that help you understand and grow your business.">منظومة ذكية لإدارة المبيعات والعمليات اليومية. تساعدك تتابع الطلبات، تنظم الفواتير، تراقب الحركة، وتطلع بتقارير تساعدك تفهم شغلك وتكبره.</p>
+              <div class="tags">
+                <span class="tag i18n" data-ar="مبيعات" data-en="Sales">مبيعات</span>
+                <span class="tag i18n" data-ar="فواتير" data-en="Invoices">فواتير</span>
+                <span class="tag i18n" data-ar="متابعة" data-en="Tracking">متابعة</span>
+                <span class="tag i18n" data-ar="تقارير" data-en="Reports">تقارير</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Theqa -->
+          <article class="project">
+            <div class="project-visual pv-theqa">
+              <div class="p-icon">🛡️</div>
+              <span class="p-badge i18n" data-ar="حل مخصص" data-en="Custom Solution">حل مخصص</span>
+            </div>
+            <div class="project-body">
+              <h3 class="i18n" data-ar="منصة ثقة" data-en="Theqa Platform">منصة ثقة</h3>
+              <div class="sub i18n" data-ar="نظام إدارة أعمال مخصص" data-en="Custom Business Management">نظام إدارة أعمال مخصص</div>
+              <p class="i18n" data-ar="حل إداري متكامل مبني حسب احتياج النشاط. يجمع إدارة البيانات، المتابعة اليومية، والصلاحيات في واجهة واحدة بسيطة — عشان صاحب الشغل يركز في شغله مش في التعقيد." data-en="A complete management solution built around business needs. Combines data management, daily follow-up, and permissions in one simple interface — so business owners focus on work, not complexity.">حل إداري متكامل مبني حسب احتياج النشاط. يجمع إدارة البيانات، المتابعة اليومية، والصلاحيات في واجهة واحدة بسيطة — عشان صاحب الشغل يركز في شغله مش في التعقيد.</p>
+              <div class="tags">
+                <span class="tag i18n" data-ar="إدارة" data-en="Management">إدارة</span>
+                <span class="tag i18n" data-ar="صلاحيات" data-en="Permissions">صلاحيات</span>
+                <span class="tag i18n" data-ar="مخصص" data-en="Custom">مخصص</span>
+                <span class="tag i18n" data-ar="سهل الاستخدام" data-en="Easy to use">سهل الاستخدام</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section>
+      <div class="container">
+        <div class="stats-band">
+          <div class="stat">
+            <div class="num">+3</div>
+            <div class="lbl i18n" data-ar="أنظمة ومنتجات جاهزة" data-en="Systems & products">أنظمة ومنتجات جاهزة</div>
+          </div>
+          <div class="stat">
+            <div class="num">100%</div>
+            <div class="lbl i18n" data-ar="التزام بتسليم شغل نظيف" data-en="Commitment to clean delivery">التزام بتسليم شغل نظيف</div>
+          </div>
+          <div class="stat">
+            <div class="num">24/7</div>
+            <div class="lbl i18n" data-ar="متابعة ودعم فني" data-en="Support & follow-up">متابعة ودعم فني</div>
+          </div>
+          <div class="stat">
+            <div class="num">4.9<span style="font-size:1.1rem;color:var(--muted)">/5</span></div>
+            <div class="lbl i18n" data-ar="متوسط تقييم العملاء" data-en="Average client rating">متوسط تقييم العملاء</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker i18n" data-ar="آراء العملاء" data-en="Testimonials">آراء العملاء</div>
+          <h2 class="i18n" data-ar="كلام الناس اللي جربت تشتغل معانا" data-en="What people say about working with us">كلام الناس اللي جربت تشتغل معانا</h2>
+          <p class="i18n" data-ar="أكبر دليل على شغلنا هو تجربة العميل بعد التسليم. دي شوية آراء من عملاء اشتغلوا معانا." data-en="The best proof of our work is the client's experience after delivery. Here are some words from clients we worked with.">أكبر دليل على شغلنا هو تجربة العميل بعد التسليم. دي شوية آراء من عملاء اشتغلوا معانا.</p>
+        </div>
+
+        <div class="grid g-2">
+          <article class="testimonial">
+            <div class="t-top">
+              <div class="t-stars">★★★★★</div>
+              <span style="font-size:.78rem;color:var(--muted);font-weight:700;">5.0</span>
+            </div>
+            <p class="t-quote i18n" data-ar="&quot;برنامج سهلها فرق معايا جدا في متابعة الأقساط. بقيت أعرف المتأخر عليه مين والتحصيل بقى أسهل، وكمان الإيصال بيطلع بشكل محترم قدام العميل.&quot;" data-en="&quot;Sahla made a huge difference in how I track installments. Now I know exactly who's late, collection is easier, and the receipt looks professional in front of customers.&quot;">"برنامج سهلها فرق معايا جدا في متابعة الأقساط. بقيت أعرف المتأخر عليه مين والتحصيل بقى أسهل، وكمان الإيصال بيطلع بشكل محترم قدام العميل."</p>
+            <div class="t-person">
+              <div class="avatar av1" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></div>
+              <div>
+                <b class="i18n" data-ar="أحمد سمير" data-en="Ahmed Samir">أحمد سمير</b>
+                <span class="i18n" data-ar="صاحب نشاط تجاري" data-en="Business Owner">صاحب نشاط تجاري</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial">
+            <div class="t-top">
+              <div class="t-stars">★★★★★</div>
+              <span style="font-size:.78rem;color:var(--muted);font-weight:700;">5.0</span>
+            </div>
+            <p class="t-quote i18n" data-ar="&quot;التعامل مع ثقة للبرمجيات كان مريح من أول يوم. فهموا اللي أنا محتاجه بسرعة، وسلموا نظام مرتب وسهل — والدعم بعد التسليم محترم جدا.&quot;" data-en="&quot;Working with Thiqa Software was smooth from day one. They understood what I needed quickly, delivered a clean and easy system, and the after-delivery support is excellent.&quot;">"التعامل مع ثقة للبرمجيات كان مريح من أول يوم. فهموا اللي أنا محتاجه بسرعة، وسلموا نظام مرتب وسهل — والدعم بعد التسليم محترم جدا."</p>
+            <div class="t-person">
+              <div class="avatar av2" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></div>
+              <div>
+                <b class="i18n" data-ar="محمد علي" data-en="Mohamed Ali">محمد علي</b>
+                <span class="i18n" data-ar="صاحب نشاط تجاري" data-en="Business Owner">صاحب نشاط تجاري</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial">
+            <div class="t-top">
+              <div class="t-stars">★★★★★</div>
+              <span style="font-size:.78rem;color:var(--muted);font-weight:700;">4.8</span>
+            </div>
+            <p class="t-quote i18n" data-ar="&quot;نظام سيلزي خلى متابعة المبيعات والفواتير أسهل بكتير. الواجهة بسيطة والفريق بيستجيب بسرعة لأي تعديل نطلبه. تجربة محترمة بجد.&quot;" data-en="&quot;Selzy made tracking sales and invoices much easier. The interface is simple and the team responds quickly to any change we request. A truly professional experience.&quot;">"نظام سيلزي خلى متابعة المبيعات والفواتير أسهل بكتير. الواجهة بسيطة والفريق بيستجيب بسرعة لأي تعديل نطلبه. تجربة محترمة بجد."</p>
+            <div class="t-person">
+              <div class="avatar av3" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></div>
+              <div>
+                <b class="i18n" data-ar="سارة محمود" data-en="Sara Mahmoud">سارة محمود</b>
+                <span class="i18n" data-ar="صاحبة نشاط تجاري" data-en="Business Owner">صاحبة نشاط تجاري</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial">
+            <div class="t-top">
+              <div class="t-stars">★★★★★</div>
+              <span style="font-size:.78rem;color:var(--muted);font-weight:700;">5.0</span>
+            </div>
+            <p class="t-quote i18n" data-ar="&quot;أكتر حاجة عجبتني إنهم مش بس بيبرمجوا — بيفكروا معاك في أحسن طريقة للشغل. النظام طلع عملي ومش معقد، وده اللي كنت محتاجه بالظبط.&quot;" data-en="&quot;What I liked most is that they don't just code — they think with you about the best way to work. The system came out practical and not complicated, which is exactly what I needed.&quot;">"أكتر حاجة عجبتني إنهم مش بس بيبرمجوا — بيفكروا معاك في أحسن طريقة للشغل. النظام طلع عملي ومش معقد، وده اللي كنت محتاجه بالظبط."</p>
+            <div class="t-person">
+              <div class="avatar av4" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></div>
+              <div>
+                <b class="i18n" data-ar="خالد عبد الله" data-en="Khaled Abdullah">خالد عبد الله</b>
+                <span class="i18n" data-ar="صاحب نشاط تجاري" data-en="Business Owner">صاحب نشاط تجاري</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US + CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="why-wrap">
+          <div class="why-card">
+            <div class="kicker i18n" data-ar="ليه ثقة؟" data-en="Why Theqa?">ليه ثقة؟</div>
+            <h2 style="font-size:1.8rem;" class="i18n" data-ar="شريك تقني يفهم شغلك" data-en="A tech partner that understands your business">شريك تقني يفهم شغلك</h2>
+            <ul class="why-list">
+              <li>
+                <span class="check">✓</span>
+                <div>
+                  <b class="i18n" data-ar="نفهم البيزنس قبل الكود" data-en="We understand business before code">نفهم البيزنس قبل الكود</b>
+                  <span class="i18n" data-ar="نسأل ونفهم طريقة شغلك عشان نطلع حل مناسب مش مجرد برنامج." data-en="We ask and understand your workflow to deliver the right solution, not just software.">نسأل ونفهم طريقة شغلك عشان نطلع حل مناسب مش مجرد برنامج.</span>
+                </div>
+              </li>
+              <li>
+                <span class="check">✓</span>
+                <div>
+                  <b class="i18n" data-ar="واجهة بسيطة وواضحة" data-en="Simple, clear interface">واجهة بسيطة وواضحة</b>
+                  <span class="i18n" data-ar="بنصمم الشاشات عشان أي حد يقدر يستخدمها من غير تعقيد." data-en="We design screens so anyone can use them without complexity.">بنصمم الشاشات عشان أي حد يقدر يستخدمها من غير تعقيد.</span>
+                </div>
+              </li>
+              <li>
+                <span class="check">✓</span>
+                <div>
+                  <b class="i18n" data-ar="تسليم ودعم حقيقي" data-en="Real delivery & support">تسليم ودعم حقيقي</b>
+                  <span class="i18n" data-ar="بنسلمك شغل جاهز يشتغل، وبنفضل معاك بعد التسليم لأي تعديل أو تطوير." data-en="We deliver ready-to-use work and stay with you after delivery for any updates.">بنسلمك شغل جاهز يشتغل، وبنفضل معاك بعد التسليم لأي تعديل أو تطوير.</span>
+                </div>
+              </li>
+              <li>
+                <span class="check">✓</span>
+                <div>
+                  <b class="i18n" data-ar="قابل للتطوير" data-en="Built to grow">قابل للتطوير</b>
+                  <span class="i18n" data-ar="نظامك يقدر يكبر معاك — نضيف مميزات جديدة وقت ما تحتاج." data-en="Your system can grow with you — we add new features whenever you need.">نظامك يقدر يكبر معاك — نضيف مميزات جديدة وقت ما تحتاج.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-card">
+            <h3 class="i18n" data-ar="يلا نبني نظامك الجاي" data-en="Let's build your next system">يلا نبني نظامك الجاي</h3>
+            <p class="i18n" data-ar="احكيلنا عن شغلك وهنقترح عليك الحل الأنسب — سواء نظام جاهز أو مخصص من الصفر." data-en="Tell us about your business and we'll suggest the right solution — whether a ready system or a custom one built from scratch.">احكيلنا عن شغلك وهنقترح عليك الحل الأنسب — سواء نظام جاهز أو مخصص من الصفر.</p>
+            <div class="contact-items">
+              <div class="c-item">
+                <div class="c-ico">📞</div>
+                <div>
+                  <small class="i18n" data-ar="اتصل بنا" data-en="Call us">اتصل بنا</small>
+                  <a href="tel:+201039743276" style="color:#fff;text-decoration:none;font-weight:800;"><span class="i18n" data-ar="01039743276" data-en="01039743276">01039743276</span></a>
+                </div>
+              </div>
+              <div class="c-item">
+                <div class="c-ico">💬</div>
+                <div>
+                  <small class="i18n" data-ar="واتساب" data-en="WhatsApp">واتساب</small>
+                  <a href="https://wa.me/201039743276" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;font-weight:800;"><span class="i18n" data-ar="01039743276 (واتساب)" data-en="01039743276 (WhatsApp)">01039743276 (واتساب)</span></a>
+                </div>
+              </div>
+              <div class="c-item">
+                <div class="c-ico">✉️</div>
+                <div>
+                  <small class="i18n" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</small>
+                  <span>info@thiqa-software.com</span>
+                </div>
+              </div>
+            </div>
+            <div class="hint i18n" data-ar="متاحون للرد على المكالمات ورسائل واتساب." data-en="Available for calls and WhatsApp messages.">متاحون للرد على المكالمات ورسائل واتساب.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div><b class="i18n" data-ar="ثقة للبرمجيات" data-en="Thiqa Software">ثقة للبرمجيات</b> — <span class="i18n" data-ar="حلول برمجية تبني الثقة." data-en="Software solutions you can trust.">حلول برمجية تبني الثقة.</span></div>
+      <div>© 2026 Thiqa Software. <span class="i18n" data-ar="كل الحقوق محفوظة." data-en="All rights reserved.">كل الحقوق محفوظة.</span></div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const langBtn = document.getElementById('langBtn');
+      const themeBtn = document.getElementById('themeBtn');
+      const langLabel = document.getElementById('langLabel');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      let lang = localStorage.getItem('thiqa-lang') || 'ar';
+      let theme = localStorage.getItem('thiqa-theme') || 'light';
+
+      function applyLang(next) {
+        lang = next;
+        const isAr = lang === 'ar';
+        root.lang = isAr ? 'ar' : 'en';
+        root.dir = isAr ? 'rtl' : 'ltr';
+        document.querySelectorAll('.i18n').forEach(function (el) {
+          const val = el.getAttribute(isAr ? 'data-ar' : 'data-en');
+          if (val !== null) el.textContent = val;
+        });
+        document.querySelectorAll('.i18n-html').forEach(function (el) {
+          const val = el.getAttribute(isAr ? 'data-ar-html' : 'data-en-html');
+          if (val !== null) el.innerHTML = val;
+        });
+        // Update placeholders/titles that are standalone
+        langLabel.textContent = isAr ? 'EN' : 'AR';
+        langBtn.setAttribute('aria-label', isAr ? 'Switch to English' : 'التبديل للعربية');
+        document.title = isAr ? 'ثقة للبرمجيات | Thiqa Software' : 'Thiqa Software | ثقة للبرمجيات';
+        localStorage.setItem('thiqa-lang', lang);
+        // refresh theme label which is also .i18n but we keep icon logic separate
+        applyThemeLabel();
+      }
+
+      function applyThemeLabel() {
+        const isDark = theme === 'dark';
+        const isAr = lang === 'ar';
+        themeIcon.textContent = isDark ? '☀️' : '🌙';
+        // themeLabel has i18n attrs; set manually to reflect current theme meaning
+        themeLabel.textContent = isDark ? (isAr ? 'فاتح' : 'Light') : (isAr ? 'داكن' : 'Dark');
+      }
+
+      function applyTheme(next) {
+        theme = next;
+        root.setAttribute('data-theme', theme);
+        localStorage.setItem('thiqa-theme', theme);
+        applyThemeLabel();
+      }
+
+      langBtn.addEventListener('click', function () {
+        applyLang(lang === 'ar' ? 'en' : 'ar');
+      });
+      themeBtn.addEventListener('click', function () {
+        applyTheme(theme === 'dark' ? 'light' : 'dark');
+      });
+
+      // init
+      root.setAttribute('data-theme', theme);
+      applyLang(lang);
+      applyTheme(theme);
+    })();
+  </script>
+</body>
+</html>
